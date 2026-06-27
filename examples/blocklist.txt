@@ -1,0 +1,10 @@
+# Plain blocklist format:
+#   domain.example       => exact block
+#   suffix example.test  => suffix block
+#   regex ^ads-[0-9]+    => regex block
+#   allow safe.example   => exact allow override
+ads-from-list.example.test
+suffix noisy.example.test
+regex (?i)^pixel-[a-z0-9]+\.example\.test$
+allow allowed-from-list.example.test
+

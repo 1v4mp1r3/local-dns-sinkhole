@@ -1,0 +1,20 @@
+{
+  "allow_exact": [
+    "updates.example.test"
+  ],
+  "block_exact": [
+    "ads.example.test",
+    "telemetry.example.test",
+    "tracker.example.test"
+  ],
+  "block_suffix": [
+    "ads.local",
+    "tracking.local",
+    "analytics.example.test"
+  ],
+  "block_regex": [
+    "(?i)^beacon-[0-9]+\\.example\\.test$",
+    "(?i).*\\.doubleclick\\.example$"
+  ]
+}
+

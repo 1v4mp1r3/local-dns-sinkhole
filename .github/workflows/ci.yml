@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.0
+
+      - name: Set up Go
+        uses: actions/setup-go@v6.4.0
+        with:
+          go-version: "1.24.x"
+          cache: false
+
+      - name: Test
+        run: go test ./...
+
+      - name: Build
+        run: go build -ldflags "-s -w -X github.com/1v4mp1r3/local-dns-sinkhole/internal/version.Commit=${GITHUB_SHA} -X github.com/1v4mp1r3/local-dns-sinkhole/internal/version.Date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" -o holepunch ./cmd/holepunch
+
+      - name: Rule smoke test
+        run: ./holepunch test-rule --rules examples/rules.json ads.example.test
+
+      - name: Benchmark smoke test
+        run: ./holepunch bench --rules examples/rules.json --queries examples/queries.txt --iterations 10000

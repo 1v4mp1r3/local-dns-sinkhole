@@ -1,0 +1,30 @@
+services:
+  holepunch:
+    build: .
+    command:
+      - serve
+      - --listen
+      - 0.0.0.0:5353
+      - --allow-non-loopback
+      - --upstream
+      - 1.1.1.1:53
+      - --rules
+      - /etc/holepunch/rules.json
+      - --blocklist
+      - /etc/holepunch/blocklist.txt
+      - --dashboard
+      - 0.0.0.0:8088
+      - --log
+      - /data/queries.ndjson
+    ports:
+      - "127.0.0.1:5353:5353/udp"
+      - "127.0.0.1:5353:5353/tcp"
+      - "127.0.0.1:8088:8088/tcp"
+    volumes:
+      - ./examples/rules.json:/etc/holepunch/rules.json:ro
+      - ./examples/blocklist.txt:/etc/holepunch/blocklist.txt:ro
+      - holepunch-data:/data
+
+volumes:
+  holepunch-data:
+

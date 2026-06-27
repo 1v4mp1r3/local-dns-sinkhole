@@ -1,0 +1,9 @@
+ads.example.test
+updates.example.test
+cdn.example.test
+beacon-42.example.test
+pixel-ab12.example.test
+news.example.test
+telemetry.example.test
+sub.ads.local
+
